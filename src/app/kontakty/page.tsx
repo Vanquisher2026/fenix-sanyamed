@@ -49,6 +49,20 @@ export default function KontaktyPage() {
           русскоязычный координатор санатория, а не колл-центр.
           Работаем с 2007 года, государственная лицензия.
         </p>
+        {/* Внутренняя ссылка с точным брендовым анкором «санаторий тайцзи»
+            (страница-цель — /sanatorium-tajczi/, ключевое слово в позиции 15).
+            GSC: на /kontakty/ приходит больше запросов с контактным интентом,
+            чем на любую другую страницу — правильное место для передачи веса. */}
+        <p className="mt-4 font-serif text-base text-zinc-700">
+          Подробный разбор{" "}
+          <Link
+            href="/sanatorium-tajczi/"
+            className="font-medium text-emerald-700 hover:underline"
+          >
+            санатория тайцзи
+          </Link>
+          : врачи, программы, цены и официальный сайт.
+        </p>
       </section>
 
       {/* === ГЛАВНЫЕ КНОПКИ СВЯЗИ: 一步直达，置于首屏 === */}
@@ -205,7 +219,9 @@ export default function KontaktyPage() {
         <p className="hero-eyebrow mb-3 text-[var(--secondary-dark)]">
           Как это работает
         </p>
-        <h2>Запись на лечение — в три шага</h2>
+        {/* H2 = реальная формулировка запроса из Google Search Console
+            («как записаться», позиция 3) — прямой ответ на вопрос пациента. */}
+        <h2>Как записаться на лечение — в три шага</h2>
         <span className="gold-line mx-auto my-4 block" />
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
           {[

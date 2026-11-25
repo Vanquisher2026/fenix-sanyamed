@@ -4,3 +4,8 @@ out/
 .env*
 *.log
 .DS_Store
+
+# Локальные бэкапы и артефакты сессий — не в прод
+*.bak-*
+*.tsbuildinfo
+.workbuddy/
