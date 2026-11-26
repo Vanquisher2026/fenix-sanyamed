@@ -25,6 +25,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const v = getVrachEnBySlug(slug);
   if (!v) return { title: "Physician not found" };
 
+  // GSC 2026-11: archived doctors EN pages = thin (CMS has no EN bio),
+  // Google held them as "crawled - not indexed". They are kept 200 to preserve
+  // inbound links, but excluded from the index and from sitemap/hreflang.
+  if (v.status === "archive") {
+    return {
+      title: `${v.name} — archived physician profile | TAIJI Sanatorium`,
+      description: `${v.name} — former physician of the TAIJI Medical Center, Sanya, Hainan. Archived team profile. Current team on the doctors page.`,
+      robots: { index: false, follow: true },
+      alternates: {
+        canonical: `https://www.fenix-sanyamed.com/en/vrachi/${v.slug}/`,
+      },
+    };
+  }
+
   return {
     title: `${v.name} — ${v.specialization[0]}, ${v.experienceYears} yrs`,
     description: `${v.name} — ${v.position.toLowerCase()}, ${v.experienceYears} years of experience. Focus: ${v.specialization.slice(0, 4).join(", ")}.`,
@@ -68,10 +82,14 @@ export default async function EnVrachPage({ params }: Props) {
 
   return (
     <main id="main" className="mx-auto max-w-5xl px-6 py-12">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(vrachSchema(v)) }}
-      />
+      {/* Schema only for real (active) profiles — archived EN stubs have no
+          trustworthy CMS data (empty bio/spec) and are noindex anyway. */}
+      {v.status !== "archive" && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(vrachSchema(v)) }}
+        />
+      )}
 
       <nav className="mb-8 text-sm text-zinc-600">
         <Link href="/en/" className="hover:underline">
@@ -110,19 +128,31 @@ export default async function EnVrachPage({ params }: Props) {
           </p>
           <p className="mb-6 text-lg text-[var(--primary)]">{v.position}</p>
 
-          <p className="text-base leading-relaxed text-zinc-700">
-            {v.description}
-          </p>
+          {v.status === "archive" && (
+            <p className="mb-4 inline-block rounded-lg bg-zinc-100 px-3 py-1 text-sm text-zinc-600">
+              This physician previously worked at the center — the page is kept
+              as archived team data. Current team:{" "}
+              <a href="/en/vrachi/" className="underline">our doctors</a>
+            </p>
+          )}
+
+          {v.status !== "archive" && (
+            <p className="text-base leading-relaxed text-zinc-700">
+              {v.description}
+            </p>
+          )}
         </div>
       </section>
 
       {/* === BIOGRAPHY === */}
-      <section className="mb-10">
-        <h2 className="mb-4 text-2xl font-bold">Biography</h2>
-        <p className="text-base leading-relaxed text-zinc-700">
-          {v.detailedBio}
-        </p>
-      </section>
+      {v.status !== "archive" && (
+        <section className="mb-10">
+          <h2 className="mb-4 text-2xl font-bold">Biography</h2>
+          <p className="text-base leading-relaxed text-zinc-700">
+            {v.detailedBio}
+          </p>
+        </section>
+      )}
 
       {v.achievements.length > 0 && (
         <section className="mb-10">

@@ -348,7 +348,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   }));
 
-  const enVrachi: MetadataRoute.Sitemap = VRACHI_EN.map((v) => ({
+  // GSC 2026-11: archived doctors EN = thin pages ("crawled - not indexed").
+  // Kept 200 + noindex, removed from sitemap and hreflang.
+  const enVrachi: MetadataRoute.Sitemap = VRACHI_EN.filter(
+    (v) => v.status !== "archive"
+  ).map((v) => ({
     url: `${SITE}/en/vrachi/${v.slug}/`,
     lastModified: UPDATED.enPages,
     changeFrequency: "monthly" as const,

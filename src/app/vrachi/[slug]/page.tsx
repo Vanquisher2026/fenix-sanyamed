@@ -47,11 +47,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : `${v.nameRu} — ${v.position.toLowerCase()} санатория ТАЙЦЗИ. Архивный профиль команды.`,
     alternates: {
       canonical: `https://www.fenix-sanyamed.com/vrachi/${v.slug}/`,
-      languages: {
-        ru: `https://www.fenix-sanyamed.com/vrachi/${v.slug}/`,
-        "x-default": `https://www.fenix-sanyamed.com/vrachi/${v.slug}/`,
-        en: `https://www.fenix-sanyamed.com/en/vrachi/${v.slug}/`,
-      },
+      // EN translations exist only for the current team; archived doctors
+      // have no EN content (thin stubs are noindex) — no hreflang to them.
+      ...(v.status === "archive"
+        ? {}
+        : {
+            languages: {
+              ru: `https://www.fenix-sanyamed.com/vrachi/${v.slug}/`,
+              "x-default": `https://www.fenix-sanyamed.com/vrachi/${v.slug}/`,
+              en: `https://www.fenix-sanyamed.com/en/vrachi/${v.slug}/`,
+            },
+          }),
     },
   };
 }
