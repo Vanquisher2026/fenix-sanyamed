@@ -86,6 +86,22 @@ export default function SanatoriyKhaynanyaPage() {
         <h1 className="mb-4 text-3xl font-bold sm:text-4xl">
           Санаторий на Хайнане — лечение традиционной китайской медициной
         </h1>
+        {/* W1 任务 2 直答块（2026-11-28，内容层——title 锁到 12-16 不动）：
+            60 词内回答"海南疗养院怎么选"：格局 + 我们是谁 + 价格区间。 */}
+        <div className="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5">
+          <p className="text-base leading-relaxed text-zinc-800">
+            <strong>Как выбрать санаторий на Хайнане:</strong> государственных
+            санаториев русскоязычного профиля на острове два — в Хайкоу и в
+            Санья (филиал при больнице традиционной медицины); остальные —
+            частные медицинские центры ТКМ, и качество в них различается
+            сильнее, чем цены. Санаторий ТАЙЦЗИ работает в Санье с 2007
+            года, имеет четыре филиала в бухтах Дадунхай, Ялунвань, Саньябэй
+            и Хайтанвань, лечением занимаются восемь врачей ТКМ (стаж
+            старших — 40–50 лет), программа 7 дней стоит от 8 000 ¥,
+            14 дней — от 15 000 ¥, консультация с диагностикой —
+            бесплатно.
+          </p>
+        </div>
         <p className="text-lg leading-relaxed text-zinc-700">
           Остров Хайнань — единственный в Китае регион с тропическим климатом,
           где традиционная китайская медицина официально развивается как
@@ -112,9 +128,19 @@ export default function SanatoriyKhaynanyaPage() {
 
       {/* === ПОЧЕМУ ХАЙНАНЬ === */}
       <section className="mb-10">
+        {/* W1 任务 2：H2 融入词形变体（санаторий в санье / на хайнане / санаторий хайнань китай） */}
         <h2 className="mb-4 text-2xl font-semibold">
-          Почему Хайнань для лечения ТКМ
+          Санаторий в Санье или санаторий на Хайнане: в чём разница
         </h2>
+        <p className="mb-4 leading-relaxed text-zinc-700">
+          Хайнань — это остров, а Санья — его курортная столица, где
+          сосредоточены почти все русскоязычные центры ТКМ. Ищете «санаторий
+          Хайнань, Китай» — фактически вы ищете санаторий в Санье: за
+          пределами города (Хайкоу, Вэнчан) русскоязычной медицинской
+          инфраструктуры почти нет. Дальше в тексте мы говорим именно про
+          Санья, но слово «Хайнань» у русскоязычных пациентов устойчиво
+          означает именно этот маршрут.
+        </p>
         <div className="space-y-4">
           <div>
             <h3 className="mb-1 text-lg font-semibold">Климат и реабилитация</h3>
@@ -252,12 +278,25 @@ export default function SanatoriyKhaynanyaPage() {
           Оставьте заявку — координатор ответит на вопросы по программе,
           ценам, визе и поможет определиться с датой приезда.
         </p>
-        <Link
-          href="/kontakty/"
-          className="inline-block rounded-full bg-emerald-600 px-8 py-3 text-base font-semibold text-white transition hover:bg-emerald-700"
-        >
-          Связаться с санаторием
-        </Link>
+        <div className="flex flex-col justify-center gap-3 sm:flex-row">
+          <Link
+            href="/kontakty/"
+            className="inline-block rounded-full bg-emerald-600 px-8 py-3 text-base font-semibold text-white transition hover:bg-emerald-700"
+          >
+            Связаться с санаторием
+          </Link>
+        </div>
+        {/* W1 任务 1 内链：клиника китайской медицины в Санье（词族锚文本） */}
+        <p className="mt-5 text-sm text-zinc-600">
+          Про врачей и методы центра —{" "}
+          <Link
+            href="/klinika-kitajskoj-meditsiny-sanya/"
+            className="font-medium text-emerald-700 hover:underline"
+          >
+            клиника китайской медицины в Санье
+          </Link>
+          .
+        </p>
       </section>
     </main>
   );

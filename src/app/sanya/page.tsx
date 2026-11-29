@@ -257,6 +257,17 @@ export default function SanyaPage() {
             Цены на лечение
           </Link>
         </div>
+        {/* W1 任务 1 内链：клиника китайской медицины в Санье（516+219+61 词族） */}
+        <p className="mt-5 text-sm text-white/80">
+          Подробно о врачах и методах —{" "}
+          <Link
+            href="/klinika-kitajskoj-meditsiny-sanya/"
+            className="font-medium text-white underline decoration-white/50 underline-offset-4 hover:decoration-white"
+          >
+            клиника китайской медицины в Санье
+          </Link>
+          .
+        </p>
       </section>
     </main>
   );

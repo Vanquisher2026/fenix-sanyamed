@@ -99,6 +99,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE}/sanya/`, lastModified: UPDATED.sanya, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE}/filialy/`, lastModified: UPDATED.filialy, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE}/bolezni/`, lastModified: UPDATED.bolezni, changeFrequency: "monthly", priority: 0.9 },
+    // W1 任务 1（2026-11-28）：клиника китайской медицины санья 词族（516+219+61/мес）
+    { url: `${SITE}/klinika-kitajskoj-meditsiny-sanya/`, lastModified: "2026-11-28", changeFrequency: "monthly", priority: 0.9 },
     // Языковые посадочные
     { url: `${SITE}/zh/`, lastModified: UPDATED.zh, changeFrequency: "monthly", priority: 0.7, ...langAlternates() },
     { url: `${SITE}/en/`, lastModified: UPDATED.en, changeFrequency: "monthly", priority: 0.6, ...langAlternates() },

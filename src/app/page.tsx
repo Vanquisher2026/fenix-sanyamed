@@ -54,16 +54,19 @@ export const metadata: Metadata = {
 };
 
 const PROGRAMS = [
-  { slug: "normalizatsiya-vnutrennikh-organov", img: "/images/programs/program-1.jpg", title: "Нормализация работы внутренних органов", alt: "Программа нормализации работы внутренних органов — санаторий ТКМ fenix-sanyamed в Санья, Хайнань" },
-  { slug: "vosstanovlenie-oporno-dvigatelnogo-apparata", img: "/images/programs/program-2.jpg", title: "Восстановление функций опорно-двигательного аппарата", alt: "Восстановление опорно-двигательного аппарата — лечение позвоночника и суставов в Санья, Хайнань" },
-  { slug: "zhenskoe-zdorove", img: "/images/programs/program-3.jpg", title: "Восстановление женской мочеполовой системы", alt: "Программа восстановления женского здоровья — китайская медицина в Санья, Хайнань" },
-  { slug: "antistress", img: "/images/programs/program-4.jpg", title: "Программа «Антистресс»", alt: "Программа Антистресс — традиционная китайская медицина на Хайнане" },
-  { slug: "kardiologicheskaya-reabilitatsiya", img: "/images/programs/program-5.jpg", title: "Кардиологическая реабилитационная программа", alt: "Кардиологическая реабилитация в санатории ТКМ fenix-sanyamed, Санья, Хайнань" },
-  { slug: "ochishchenie-i-snizhenie-vesa", img: "/images/programs/program-6.jpg", title: "Программа очищения и снижения веса", alt: "Программа очищения и снижения веса методами ТКМ в Санья, Хайнань" },
-  { slug: "ukreplenie-organizma", img: "/images/programs/program-7.jpg", title: "Общее укрепление организма", alt: "Общее укрепление организма — санаторий традиционной китайской медицины в Санья" },
-  { slug: "muzhskoe-zdorove", img: "/images/programs/program-8.jpg", title: "Восстановление мужской мочеполовой системы", alt: "Программа восстановления мужского здоровья — ТКМ в Санья, Хайнань" },
-  { slug: "immunitet-i-pishchevarenie", img: "/images/programs/program-9.jpg", title: "Повышение иммунитета и улучшение пищеварения", alt: "Программа повышения иммунитета и улучшения пищеварения — санаторий в Санья, Хайнань" },
-  { slug: "iskrivlenie-pozvonochnika", img: "/images/programs/program-10.jpg", title: "Коррекция искривлений позвоночника и улучшение осанки", alt: "Коррекция искривлений позвоночника и улучшение осанки — китайская медицина в Санья" },
+  // W1 任务 5（2026-11-28）：俄语用户搜的是"治病"（лечение X в китае），不是"项目"。
+  // 卡片改链 bolezni 病种页（GSC 词量 10 倍于 programmy）；slug 已对照 src/data/bolezni.ts。
+  // навигация/页脚的 /programmy/ 入口保留不动。zhenskoe-zdorove 暂无病种页，保留 programmy。
+  { slug: "kak-lechat-zheludok-v-kitae", img: "/images/programs/program-1.jpg", title: "Нормализация работы внутренних органов", alt: "Программа нормализации работы внутренних органов — санаторий ТКМ fenix-sanyamed в Санья, Хайнань", href: "/bolezni/kak-lechat-zheludok-v-kitae/" },
+  { slug: "kak-lechat-gryzhu-pozvonochnika-v-kitae", img: "/images/programs/program-2.jpg", title: "Восстановление функций опорно-двигательного аппарата", alt: "Восстановление опорно-двигательного аппарата — лечение позвоночника и суставов в Санья, Хайнань", href: "/bolezni/kak-lechat-gryzhu-pozvonochnika-v-kitae/" },
+  { slug: "zhenskoe-zdorove", img: "/images/programs/program-3.jpg", title: "Восстановление женской мочеполовой системы", alt: "Программа восстановления женского здоровья — китайская медицина в Санья, Хайнань", href: "/programmy/zhenskoe-zdorove/" },
+  { slug: "kak-lechat-bessonnitsu-v-kitae", img: "/images/programs/program-4.jpg", title: "Программа «Антистресс»", alt: "Программа Антистресс — традиционная китайская медицина на Хайнане", href: "/bolezni/kak-lechat-bessonnitsu-v-kitae/" },
+  { slug: "kak-lechat-posle-insulta-v-kitae", img: "/images/programs/program-5.jpg", title: "Кардиологическая реабилитационная программа", alt: "Кардиологическая реабилитация в санатории ТКМ fenix-sanyamed, Санья, Хайнань", href: "/bolezni/kak-lechat-posle-insulta-v-kitae/" },
+  { slug: "kak-lechat-diabet-v-kitae", img: "/images/programs/program-6.jpg", title: "Программа очищения и снижения веса", alt: "Программа очищения и снижения веса методами ТКМ в Санья, Хайнань", href: "/bolezni/kak-lechat-diabet-v-kitae/" },
+  { slug: "kak-lechat-allergiyu-v-kitae", img: "/images/programs/program-7.jpg", title: "Общее укрепление организма", alt: "Общее укрепление организма — санаторий традиционной китайской медицины в Санья", href: "/bolezni/kak-lechat-allergiyu-v-kitae/" },
+  { slug: "kak-lechat-prostatit-v-kitae", img: "/images/programs/program-8.jpg", title: "Восстановление мужской мочеполовой системы", alt: "Программа восстановления мужского здоровья — ТКМ в Санья, Хайнань", href: "/bolezni/kak-lechat-prostatit-v-kitae/" },
+  { slug: "kak-lechat-psoriaz-v-kitae", img: "/images/programs/program-9.jpg", title: "Повышение иммунитета и улучшение пищеварения", alt: "Программа повышения иммунитета и улучшения пищеварения — санаторий в Санья, Хайнань", href: "/bolezni/kak-lechat-psoriaz-v-kitae/" },
+  { slug: "kak-lechat-osteokhondroz-v-kitae", img: "/images/programs/program-10.jpg", title: "Коррекция искривлений позвоночника и улучшение осанки", alt: "Коррекция искривлений позвоночника и улучшение осанки — китайская медицина в Санья", href: "/bolezni/kak-lechat-osteokhondroz-v-kitae/" },
 ];
 
 export default function HomePage() {
@@ -114,6 +117,13 @@ export default function HomePage() {
               >
                 официальный сайт санаторий тайцзи
               </Link>
+              {" · "}
+              <Link
+                href="/klinika-kitajskoj-meditsiny-sanya/"
+                className="text-white underline decoration-white/50 underline-offset-4 hover:decoration-white"
+              >
+                клиника китайской медицины в Санье
+              </Link>
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link href="/kontakty/" className="btn-tilda text-sm sm:text-base">
@@ -146,7 +156,7 @@ export default function HomePage() {
           {PROGRAMS.map((p) => (
             <Link
               key={p.slug}
-              href={`/programmy/${p.slug}/`}
+              href={p.href ?? `/programmy/${p.slug}/`}
               className="card-tilda"
               style={{ backgroundImage: `url(${p.img})` }}
               aria-label={p.alt}

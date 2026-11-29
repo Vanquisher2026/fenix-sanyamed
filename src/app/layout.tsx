@@ -97,13 +97,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.fenix-sanyamed.com",
   },
-  // AI-поисковики любят явный «человек-автор / последняя проверка»
-  // (Page Schema 2024+ от Google) — помогает в GEO и оценке доверия.
-  // (мета-теги рендерятся в <head> напрямую, см. ниже)
-  // === GEO: AI-поисковики (ChatGPT, Claude, Perplexity, Gemini) ===
-  // Эти meta помогают AI понять, что сайт — экспертный источник
   other: {
-    "ai-content-declaration": "AI-generated-content-not-used", // Контент создан человеком
     "content-language": "ru",
     "geo.region": "CN-46", // Hainan
     "geo.placename": "Sanya",
@@ -778,11 +772,9 @@ export default function RootLayout({
         <meta name="distribution" content="global" />
         <meta name="audience" content="russian-speaking patients seeking TCM in China" />
         <meta name="yandex-verification" content="9e55f30e3d334e42" />
-        {/* === GEO: AI-поисковикам указатель на llms.txt и geo.json === */}
-        <link rel="llms-txt" href="/llms.txt" type="text/plain" />
         <link rel="alternate" type="application/rss+xml" title="Блог Санатория ТАЙЦЗИ" href="/rss.xml" />
         {/* ВАЖНО: у этих ссылок НЕТ hrefLang. Это указатели на
-           machine-readable ресурсы (.txt / .json), а не языковые версии
+            machine-readable ресурсы (.txt / .json), а не языковые версии
             страницы. Атрибут hrefLang="en" здесь (был до 03.11.2026)
             давал ДУБЛИРУЮЩИЙ hreflang="en" на 3 языковых хабах
             (вторая ссылка — /en/, первая — /llms-en.txt) → по спецификации
@@ -790,13 +782,8 @@ export default function RootLayout({
             игнорировать ВЕСЬ кластер ru/zh-Hans/en/x-default.
             Ссылка на языковую версию страницы объявляется только через
             metadata.alternates.languages на хабах (/, /zh/, /en/). */}
-        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly version (Russian)" />
-        <link rel="alternate" type="text/plain" href="/llms-en.txt" title="LLM-friendly version (English)" />
         <link rel="alternate" type="application/ld+json" href="/geo.json" title="Machine-readable site facts" />
         <link rel="alternate" type="application/ld+json" href="/geo.en.json" title="Machine-readable site facts (English)" />
-        <meta name="ai-content-declaration" content="ai-generated-content-not-used" />
-        <meta name="content-signal" content="authored, human-reviewed, last-updated" />
-        <meta name="last-reviewed" content="2026-11-01" />
         {/* Schema.org — несколько объектов через @graph для единого парсинга */}
         <script
           type="application/ld+json"

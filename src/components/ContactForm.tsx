@@ -1,24 +1,28 @@
 "use client";
 
 import { useState } from "react";
-import { PHONE_E164 } from "@/data/contacts";
+import { PHONE_E164, TELEGRAM_URL } from "@/data/contacts";
 
 /**
- * ContactForm — клиентский компонент, который:
+ * ContactForm — 双渠道咨询表单（2026-11-28 v2）：
  *   1. Собирает имя / телефон / email / программу / сообщение
- *   2. На submit формирует WhatsApp deeplink с предзаполненным текстом
- *   3. Открывает wa.me в новой вкладке
- *   4. Копирует то же сообщение в clipboard (резерв)
+ *   2. Клиент сам выбирает канал отправки:
+ *        • WhatsApp — wa.me deeplink с предзаполненным текстом (нативно поддерживается)
+ *        • Telegram — t.me не поддерживает prefilled text по номеру телефона,
+ *          поэтому копируем текст в буфер + открываем чат, пациент вставляет (Ctrl+V)
+ *   3. Не требует backend — работает на статическом хостинге.
+ *   4. Metrika: form-submit + whatsapp-click / telegram-click (channel goals)
  *
- * Не требует backend — работает на статическом хостинге.
- * Lead capture — на стороне WhatsApp (русский координатор).
+ * Lead capture — на стороне мессенджера (русский координатор).
  */
 export default function ContactForm() {
-  const [submitted, setSubmitted] = useState(false);
+  const [submitted, setSubmitted] = useState<"wa" | "tg" | null>(null);
+  const [copied, setCopied] = useState(false);
 
-  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = (channel: "wa" | "tg") => async (e: React.SyntheticEvent) => {
     e.preventDefault();
-    const fd = new FormData(e.currentTarget);
+    const form = e.currentTarget as HTMLFormElement & { elements: HTMLFormControlsCollection };
+    const fd = new FormData(e.currentTarget as HTMLFormElement);
     const name = (fd.get("name") || "").toString().trim();
     const contact = (fd.get("contact") || "").toString().trim();
     const email = (fd.get("email") || "").toString().trim();
@@ -53,30 +57,35 @@ export default function ContactForm() {
       .filter(Boolean)
       .join("\n");
 
-    // Резервная копия в clipboard
+    // Резервная копия в clipboard (для обоих каналов)
     try {
       await navigator.clipboard.writeText(text);
+      setCopied(true);
     } catch {
       /* не критично */
     }
 
-    // Открываем WhatsApp
-    const url = `https://wa.me/${PHONE_E164}?text=${encodeURIComponent(text)}`;
-    window.open(url, "_blank", "noopener,noreferrer");
-
-    // Yandex.Metrika: цель «form-submit» + «whatsapp-click» (форма ведёт в WhatsApp,
-    // а window.open не считается кликом по ссылке — ловим вручную).
+    // Metrika: form-submit + цель канала
     try {
       const ym = (window as unknown as { ym?: (id: number, a: string, b: string) => void }).ym;
       if (typeof ym === "function") {
         ym(113787147, "reachGoal", "form-submit");
-        ym(113787147, "reachGoal", "whatsapp-click");
+        ym(113787147, "reachGoal", channel === "wa" ? "whatsapp-click" : "telegram-click");
       }
     } catch {
       /* метрика не должна ломать форму */
     }
 
-    setSubmitted(true);
+    if (channel === "wa") {
+      // WhatsApp: deeplink с текстом — одно нажатие «Отправить»
+      const url = `https://wa.me/${PHONE_E164}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    } else {
+      // Telegram: открываем чат по номеру; текст уже в буфере — вставить Ctrl+V
+      window.open(TELEGRAM_URL, "_blank", "noopener,noreferrer");
+    }
+
+    setSubmitted(channel);
   };
 
   if (submitted) {
@@ -86,17 +95,28 @@ export default function ContactForm() {
         <h3 className="mb-2 text-lg font-semibold text-emerald-800">
           Заявка подготовлена
         </h3>
-        <p className="text-sm text-zinc-700">
-          Мы открыли WhatsApp с заполненным сообщением. Нажмите{" "}
-          <strong>«Отправить»</strong> в WhatsApp — координатор ответит в
-          течение 24 часов.
-        </p>
+        {submitted === "wa" ? (
+          <p className="text-sm text-zinc-700">
+            Мы открыли WhatsApp с заполненным сообщением. Нажмите{" "}
+            <strong>«Отправить»</strong> в WhatsApp — координатор ответит в
+            течение 24 часов.
+          </p>
+        ) : (
+          <p className="text-sm text-zinc-700">
+            Мы открыли Telegram-чат с координатором.{" "}
+            <strong>Вставьте сообщение из буфера (Ctrl+V)</strong> и отправьте —
+            координатор ответит в течение 24 часов.
+          </p>
+        )}
         <p className="mt-2 text-xs text-zinc-500">
-          Копия сообщения также сохранена в буфер обмена.
+          Копия сообщения сохранена в буфере обмена.
         </p>
         <button
           type="button"
-          onClick={() => setSubmitted(false)}
+          onClick={() => {
+            setSubmitted(null);
+            setCopied(false);
+          }}
           className="mt-4 text-sm text-emerald-700 hover:underline"
         >
           ← Отправить ещё одну заявку
@@ -106,7 +126,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-6" noValidate>
+    <form onSubmit={(e) => onSubmit("wa")(e)} className="space-y-6" noValidate>
       <div>
         <label
           htmlFor="k-name"
@@ -141,10 +161,6 @@ export default function ContactForm() {
           placeholder="+7 999 123-45-67 или @username"
           className="w-full border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-base font-serif focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20"
         />
-        <p className="mt-1 text-xs text-zinc-500">
-          На телефоне откроется цифровая клавиатура. Укажите мессенджер
-          (WhatsApp / Telegram) в сообщении ниже.
-        </p>
       </div>
       <div>
         <label
@@ -201,18 +217,33 @@ export default function ContactForm() {
           className="w-full border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-base font-serif focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20"
         />
       </div>
-      <div className="text-center">
+
+      <p className="text-center font-ui text-xs uppercase tracking-luxury text-[var(--secondary-dark)]">
+        Выберите, куда отправить заявку:
+      </p>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <button
           type="submit"
-          className="btn-luxury min-h-[48px] w-full px-8 py-3 text-base sm:w-auto"
+          className="min-h-[48px] w-full rounded-md border border-[#1da851] bg-[#25D366] px-8 py-3 text-base font-semibold text-white hover:bg-[#1ebe5a] focus:outline-none focus:ring-2 focus:ring-[#25D366]/40"
         >
           Отправить в WhatsApp
         </button>
-        <p className="mt-2 text-xs text-zinc-500">
-          Нажимая кнопку, вы соглашаетесь с переходом в WhatsApp.
-          Сообщение автоматически скопируется в буфер обмена как резерв.
-        </p>
+        <button
+          type="button"
+          onClick={(e) => {
+            const form = (e.currentTarget as HTMLButtonElement).form;
+            if (form) onSubmit("tg")({ ...e, currentTarget: form, preventDefault: e.preventDefault.bind(e) });
+          }}
+          className="min-h-[48px] w-full rounded-md border border-[#1c86c1] bg-[#229ED9] px-8 py-3 text-base font-semibold text-white hover:bg-[#1b8fcc] focus:outline-none focus:ring-2 focus:ring-[#229ED9]/40"
+        >
+          Отправить в Telegram
+        </button>
       </div>
+      <p className="text-center text-xs text-zinc-500">
+        WhatsApp откроется с готовым текстом — останется нажать «Отправить».
+        Telegram откроется с чатом координатора, сообщение уже скопировано в
+        буфер (вставьте Ctrl+V).
+      </p>
     </form>
   );
 }

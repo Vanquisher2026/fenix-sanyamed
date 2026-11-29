@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTerapiiSeo } from "@/data/seo/terapii.seo";
+import { PROCEDURES, PACKAGES } from "@/data/prices";
+import ContactForm from "@/components/ContactForm";
 
 const SEO = getTerapiiSeo("igloukalyvanie");
 
@@ -51,6 +53,13 @@ const procedureSchema = {
 };
 
 export default function IgloukalyvaniePage() {
+  // Цена сеанса — из единого источника prices.ts, не вручную (W1 任务 3)
+  const igl = PROCEDURES.find((p) => p.slug === "igloukalyvanie");
+  const iglFrom = igl?.from ?? 150;
+  const iglTo = igl?.to ?? 400;
+  const iglCourse = igl?.course ?? "5–10 сеансов";
+  const minPackage = PACKAGES[0];
+
   return (
     <main id="main" className="mx-auto max-w-4xl px-4 py-12">
       <script
@@ -213,13 +222,15 @@ export default function IgloukalyvaniePage() {
 
       <section className="mb-12">
         <h2 className="mb-4 text-2xl font-semibold">
-          Длительность и стоимость
+          Иглоукалывание в Санье: цена за сеанс
         </h2>
         <p className="mb-4 text-lg text-zinc-700">
-          Один сеанс китайского иглоукалывания в Санья стоит{" "}
-          <strong>150–400 юаней</strong>. Курс из 5–10 сеансов обходится в
-          750–4 000 юаней. Первичная консультация с пульсовой диагностикой —
-          бесплатно.
+          Один сеанс китайского иглоукалывания в Санье стоит{" "}
+          <strong>
+            {iglFrom}–{iglTo} юаней
+          </strong>
+          . Курс {iglCourse} обходится в {iglFrom * 5}–{iglTo * 10} юаней.
+          Первичная консультация с пульсовой диагностикой — бесплатно.
         </p>
         <table className="mt-6 w-full border-collapse border border-gray-300">
           <thead>
@@ -235,6 +246,14 @@ export default function IgloukalyvaniePage() {
           <tbody>
             <tr>
               <td className="border border-gray-300 p-3">
+                Один сеанс иглоукалывания в Санье
+              </td>
+              <td className="border border-gray-300 p-3">
+                {iglFrom}–{iglTo} ¥
+              </td>
+            </tr>
+            <tr>
+              <td className="border border-gray-300 p-3">
                 Длительность одного сеанса
               </td>
               <td className="border border-gray-300 p-3">40–60 минут</td>
@@ -243,7 +262,15 @@ export default function IgloukalyvaniePage() {
               <td className="border border-gray-300 p-3">
                 Рекомендованный курс
               </td>
-              <td className="border border-gray-300 p-3">5–10 сеансов</td>
+              <td className="border border-gray-300 p-3">{iglCourse}</td>
+            </tr>
+            <tr>
+              <td className="border border-gray-300 p-3">
+                Программа «{minPackage?.name ?? "7 дней"}» (процедуры + фитотерапия)
+              </td>
+              <td className="border border-gray-300 p-3">
+                от {minPackage?.from ?? 8000} ¥
+              </td>
             </tr>
             <tr>
               <td className="border border-gray-300 p-3">
@@ -263,6 +290,29 @@ export default function IgloukalyvaniePage() {
             </tr>
           </tbody>
         </table>
+        <p className="mt-4 leading-relaxed text-zinc-700">
+          Полный прайс — на странице{" "}
+          <Link
+            href="/czeny/"
+            className="font-medium text-emerald-700 hover:underline"
+          >
+            «Цены санатория ТАЙЦЗИ в Санья»
+          </Link>
+          : 156 процедур и программы от {minPackage?.from ?? 8000} ¥.
+        </p>
+      </section>
+
+      {/* === CTA + ФОРМА (W1: перехват трафика вне часов JivoChat) === */}
+      <section className="mb-12 rounded-3xl border border-emerald-200 bg-emerald-50/50 p-8">
+        <h2 className="mb-3 text-center text-2xl font-semibold">
+          Записаться на иглоукалывание — WhatsApp или Telegram
+        </h2>
+        <p className="mb-6 text-center text-zinc-700">
+          Опишите, что беспокоит, и выберите, куда отправить заявку. Врач
+          ответит и назовёт ориентир по вашему курсу. Консультация
+          бесплатная.
+        </p>
+        <ContactForm />
       </section>
 
       <section className="mb-12">
