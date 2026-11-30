@@ -8,7 +8,7 @@ import {
   fmtPrice,
 } from "@/data/prices";
 import { REAL_PRICE_GROUPS, REAL_PRICE_TOTAL } from "@/data/prices.real";
-import { waFaqMessage } from "@/data/contacts";
+import { waFaqMessage, whatsappLink } from "@/data/contacts";
 import ContactForm from "@/components/ContactForm";
 
 export const metadata: Metadata = {
@@ -453,7 +453,7 @@ export default function CzenyPage() {
                 <span className="wa-pulse">
                   <span className="wa-pulse__halo" aria-hidden="true" />
                   <a
-                    href={waFaqMessage(f.q)}
+                    href={whatsappLink(waFaqMessage(f.q))}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="wa-pulse__btn h-11 gap-2 px-4 text-sm"

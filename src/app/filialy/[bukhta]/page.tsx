@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BUKHTY, getBukhta } from "@/data/bukhty";
-import { waFaqMessage } from "@/data/contacts";
+import { waFaqMessage, whatsappLink } from "@/data/contacts";
 
 // ============================================================================
 // /filialy/[bukhta]/ — 三海湾分院页（P1，2026-11-07）
@@ -138,7 +138,7 @@ export default async function FilialPage({ params }: Props) {
         </p>
         <div className="flex flex-col justify-center gap-3 sm:flex-row">
           <a
-            href={waFaqMessage(`Филиал в бухте ${b.name} — консультация`)}
+            href={whatsappLink(waFaqMessage(`Филиал в бухте ${b.name} — консультация`))}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block rounded-full bg-white px-8 py-3 text-sm font-bold uppercase tracking-wider text-[var(--primary)] transition hover:bg-zinc-100"

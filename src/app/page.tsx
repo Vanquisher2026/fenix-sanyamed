@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import SmartImage from "@/components/SmartImage";
-import { waDoctorMessage, waFaqMessage } from "@/data/contacts";
+import { waDoctorMessage, waFaqMessage, whatsappLink } from "@/data/contacts";
 import { VRACHI } from "@/data/vrachi";
 
 // --- FAQ главной страницы: реальные формулировки из Yandex Wordstat ---
@@ -280,7 +280,7 @@ export default function HomePage() {
                 <span className="wa-pulse">
                   <span className="wa-pulse__halo" aria-hidden="true" />
                   <a
-                    href={waDoctorMessage(d.name)}
+                    href={whatsappLink(waDoctorMessage(d.name))}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="wa-pulse__btn h-10 w-10"
@@ -399,7 +399,7 @@ export default function HomePage() {
                   <span className="wa-pulse">
                     <span className="wa-pulse__halo" aria-hidden="true" />
                     <a
-                      href={waFaqMessage(f.q)}
+                      href={whatsappLink(waFaqMessage(f.q))}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="wa-pulse__btn h-11 gap-2 px-4 text-sm"

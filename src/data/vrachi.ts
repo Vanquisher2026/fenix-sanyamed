@@ -1,7 +1,7 @@
 // ============================================================================
 // Данные о врачах — АВТОГЕНЕРАЦИЯ из content/doctors (CMS). НЕ РЕДАКТИРОВАТЬ ВРУЧНУЮ.
 // Источник: Static CMS → sync-content.mjs → vrachi.ts
-// Актуальный состав: 12 врач(ей), обновлено при сборке 2026-11-13
+// Актуальный состав: 12 врач(ей), обновлено при сборке 2026-11-29
 // ============================================================================
 
 export type Vrach = {
@@ -33,7 +33,7 @@ export const VRACHI: Vrach[] = [
     position: "Врач высшей категории",
     education: [],
     experienceStart: 1996,
-    experienceYears: 30,
+    experienceYears: 0,
     specialization: [],
     description: "",
     achievements: [],
@@ -49,7 +49,7 @@ export const VRACHI: Vrach[] = [
     position: "Врач высшей категории",
     education: [],
     experienceStart: 1996,
-    experienceYears: 30,
+    experienceYears: 0,
     specialization: [],
     description: "",
     achievements: [],
@@ -65,7 +65,7 @@ export const VRACHI: Vrach[] = [
     position: "Врач высшей категории",
     education: [],
     experienceStart: 1996,
-    experienceYears: 30,
+    experienceYears: 0,
     specialization: [],
     description: "",
     achievements: [],
@@ -81,7 +81,7 @@ export const VRACHI: Vrach[] = [
     position: "Врач высшей категории",
     education: [],
     experienceStart: 1996,
-    experienceYears: 30,
+    experienceYears: 0,
     specialization: [],
     description: "",
     achievements: [],
@@ -97,7 +97,7 @@ export const VRACHI: Vrach[] = [
     position: "Врач высшей категории",
     education: [],
     experienceStart: 1996,
-    experienceYears: 30,
+    experienceYears: 0,
     specialization: [],
     description: "",
     achievements: [],
@@ -113,7 +113,7 @@ export const VRACHI: Vrach[] = [
     position: "Врач высшей категории",
     education: [],
     experienceStart: 1996,
-    experienceYears: 30,
+    experienceYears: 0,
     specialization: [],
     description: "",
     achievements: [],
@@ -145,7 +145,7 @@ export const VRACHI: Vrach[] = [
     position: "Врач высшей категории",
     education: [],
     experienceStart: 1996,
-    experienceYears: 30,
+    experienceYears: 0,
     specialization: [],
     description: "",
     achievements: [],
@@ -209,7 +209,7 @@ export const VRACHI: Vrach[] = [
     position: "Врач высшей категории",
     education: [],
     experienceStart: 1996,
-    experienceYears: 30,
+    experienceYears: 0,
     specialization: [],
     description: "",
     achievements: [],

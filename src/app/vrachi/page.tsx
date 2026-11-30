@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SmartImage from "@/components/SmartImage";
-import { waDoctorMessage } from "@/data/contacts";
+import { waDoctorMessage, whatsappLink } from "@/data/contacts";
 import { VRACHI } from "@/data/vrachi";
 
 // 4 врача санатория — реальные специалисты (фото и данные taiji-hainan.ru)
@@ -81,7 +81,7 @@ export default function VrachiPage() {
                 <span className="wa-pulse">
                   <span className="wa-pulse__halo" aria-hidden="true" />
                   <a
-                    href={waDoctorMessage(v.name)}
+                    href={whatsappLink(waDoctorMessage(v.name))}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="wa-pulse__btn h-11 w-11"

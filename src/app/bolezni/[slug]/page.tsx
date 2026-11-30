@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BOLEZNI, getBolezn } from "@/data/bolezni";
-import { waFaqMessage } from "@/data/contacts";
+import { waFaqMessage, whatsappLink } from "@/data/contacts";
 
 // ============================================================================
 // /bolezni/[slug]/ — 病种页 ×10（P1，2026-11-07）
@@ -183,7 +183,7 @@ export default async function BoleznPage({ params }: Props) {
           Опишите ситуацию — русскоязычный координатор передаст вопрос врачу.
         </p>
         <a
-          href={waFaqMessage(`${b.h1} — вопрос врачу`)}
+          href={whatsappLink(waFaqMessage(`${b.h1} — вопрос врачу`))}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-block rounded-full bg-white px-8 py-3 text-sm font-bold uppercase tracking-wider text-[var(--primary)] transition hover:bg-zinc-100"

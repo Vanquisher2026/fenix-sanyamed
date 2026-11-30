@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { waFaqMessage } from "@/data/contacts";
+import { waFaqMessage, whatsappLink } from "@/data/contacts";
 
 // ============================================================================
 // /sanya/ — 三亚落地页（P1 首页，2026-11-07）
@@ -243,7 +243,7 @@ export default function SanyaPage() {
         </p>
         <div className="flex flex-col justify-center gap-3 sm:flex-row">
           <a
-            href={waFaqMessage("Лечение в Санья — консультация")}
+            href={whatsappLink(waFaqMessage("Лечение в Санья — консультация"))}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block rounded-full bg-white px-8 py-3 text-sm font-bold uppercase tracking-wider text-[var(--primary)] transition hover:bg-zinc-100"
