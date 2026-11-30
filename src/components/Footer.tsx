@@ -70,6 +70,7 @@ export default function Footer() {
         { href: "/terapii/", label: "Процедуры ТКМ" },
         { href: "/vrachi/", label: "Врачи" },
         { href: "/o-sanatorii/", label: "О санатории" },
+        { href: "/reviews/", label: "Отзывы" },
         { href: "/czeny/", label: "Цены" },
         { href: "/putevka/", label: "Санаторная путёвка" },
         { href: "/spa-i-krasota/", label: "SPA и косметология" },

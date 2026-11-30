@@ -101,6 +101,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE}/bolezni/`, lastModified: UPDATED.bolezni, changeFrequency: "monthly", priority: 0.9 },
     // W1 任务 1（2026-11-28）：клиника китайской медицины санья 词族（516+219+61/мес）
     { url: `${SITE}/klinika-kitajskoj-meditsiny-sanya/`, lastModified: "2026-11-28", changeFrequency: "monthly", priority: 0.9 },
+    // P0（2026-11-30）：сводная страница отзывов — «отзывы/доверие» слой 110+ слов
+    { url: `${SITE}/reviews/`, lastModified: "2026-11-30", changeFrequency: "weekly", priority: 0.9 },
     // Языковые посадочные
     { url: `${SITE}/zh/`, lastModified: UPDATED.zh, changeFrequency: "monthly", priority: 0.7, ...langAlternates() },
     { url: `${SITE}/en/`, lastModified: UPDATED.en, changeFrequency: "monthly", priority: 0.6, ...langAlternates() },
