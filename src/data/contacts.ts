@@ -20,7 +20,13 @@ export const TEL_URL = `tel:${PHONE_TEL}`;
 export const CLINIC_EMAIL = "info@fenix-sanyamed.com";
 
 export const WHATSAPP_URL = `https://wa.me/${PHONE_E164}`;
-export const TELEGRAM_URL = `https://t.me/${PHONE_E164}`;
+/**
+ * ⚠️ Telegram по номеру телефона работает ТОЛЬКО со знаком «+» в пути:
+ *   https://t.me/+8613158954278 → 200, страница «Chat with +86 131 5895 4278»
+ *   https://t.me/8613158954278  → 302 на telegram.org (Telegram считает это юзернеймом)
+ * 12-11: без «+» кнопка «Отправить в Telegram» и футер вели на главную telegram.com — заявки терялись.
+ */
+export const TELEGRAM_URL = `https://t.me/+${PHONE_E164}`;
 
 /**
  * Ссылка на WhatsApp с предзаполненным сообщением.

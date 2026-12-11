@@ -9,3 +9,13 @@ out/
 *.bak-*
 *.tsbuildinfo
 .workbuddy/
+
+# seo-ai-link 外链工作区（含 profile.json 明文凭据、外链库、验证码调试图）——永不进 git
+seo-userdata/
+_captcha-debug/
+
+# 旧构建产物（构建前把 out/ 改名留作回退，不进 git）
+out.prev-*/
+
+# 同上：.next 旧缓存
+.next.prev-*/
