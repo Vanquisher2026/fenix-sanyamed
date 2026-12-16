@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PHONE_E164, TELEGRAM_URL } from "@/data/contacts";
+import { clearDraft, loadDraft, reportDraftedLead, saveDraft } from "@/lib/leadDraft";
 
 /**
  * ContactForm — 双渠道咨询表单（2026-11-28 v2）：
@@ -14,10 +15,72 @@ import { PHONE_E164, TELEGRAM_URL } from "@/data/contacts";
  *   4. Metrika: form-submit + whatsapp-click / telegram-click (channel goals)
  *
  * Lead capture — на стороне мессенджера (русский координатор).
+ *
+ * 2026-12-16 (v2.1) — 兜底「填完就走」：见 src/lib/leadDraft.ts。
+ *   • 输入即存（localStorage，30 天）+ 回来恢复
+ *   • 联系方式框一 blur 就 reachGoal('lead-drafted') + 会话参数（完整号码）
+ *   • 提交成功后清草稿
+ *   刻意不改原提交流程：只给 <form> 挂 onChange / onBlur，字段仍是
+ *   非受控 + FormData 读取。
  */
 export default function ContactForm() {
   const [submitted, setSubmitted] = useState<"wa" | "tg" | null>(null);
   const [copied, setCopied] = useState(false);
+  const [restored, setRestored] = useState(false);
+  const formRef = useRef<HTMLFormElement | null>(null);
+
+  const DRAFT_LANG = "ru";
+  const DRAFT_FIELDS = ["name", "contact", "email", "programma", "message"] as const;
+
+  const readDraftFromForm = (f: HTMLFormElement) => {
+    const fd = new FormData(f);
+    const get = (k: string) => (fd.get(k) || "").toString();
+    return { name: get("name"), contact: get("contact"), email: get("email"), programma: get("programma"), message: get("message") };
+  };
+
+  // 挂载：恢复草稿（只在有内容时回填 + 显示提示）
+  useEffect(() => {
+    const d = loadDraft(DRAFT_LANG);
+    const f = formRef.current;
+    if (!d || !f) return;
+    let any = false;
+    for (const k of DRAFT_FIELDS) {
+      const el = f.elements.namedItem(k);
+      if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement) {
+        if (d[k]) { el.value = d[k]; any = true; }
+      }
+    }
+    if (any) setRestored(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const onFormChange = () => {
+    const f = formRef.current;
+    if (f) saveDraft(DRAFT_LANG, readDraftFromForm(f));
+  };
+
+  // 联系方式框 blur → 上报（节流在 reportDraftedLead 里）
+  const onFormBlur = (e: React.FocusEvent<HTMLFormElement>) => {
+    const t = e.target;
+    if (t instanceof HTMLInputElement && t.name === "contact") {
+      const f = formRef.current;
+      const nameEl = f ? f.elements.namedItem("name") : null;
+      const name = nameEl instanceof HTMLInputElement ? nameEl.value : "";
+      reportDraftedLead(t.value, name);
+    }
+  };
+
+  const discardDraft = () => {
+    const f = formRef.current;
+    clearDraft(DRAFT_LANG);
+    setRestored(false);
+    if (f) {
+      for (const k of DRAFT_FIELDS) {
+        const el = f.elements.namedItem(k);
+        if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement) el.value = "";
+      }
+    }
+  };
 
   const onSubmit = (channel: "wa" | "tg") => async (e: React.SyntheticEvent) => {
     e.preventDefault();
@@ -85,6 +148,7 @@ export default function ContactForm() {
       window.open(TELEGRAM_URL, "_blank", "noopener,noreferrer");
     }
 
+    clearDraft(DRAFT_LANG);
     setSubmitted(channel);
   };
 
@@ -126,7 +190,29 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={(e) => onSubmit("wa")(e)} className="space-y-6" noValidate>
+    <form
+      ref={formRef}
+      onSubmit={(e) => onSubmit("wa")(e)}
+      onChange={onFormChange}
+      onBlur={onFormBlur}
+      className="space-y-6"
+      noValidate
+    >
+      {restored && (
+        <div
+          role="status"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-xs text-zinc-600"
+        >
+          <span>Мы восстановили вашу предыдущую запись — можно продолжить с того же места.</span>
+          <button
+            type="button"
+            onClick={discardDraft}
+            className="font-ui text-xs uppercase tracking-luxury text-[var(--secondary-dark)] underline-offset-2 hover:underline"
+          >
+            Очистить
+          </button>
+        </div>
+      )}
       <div>
         <label
           htmlFor="k-name"
