@@ -52,7 +52,7 @@ function clean(value, max) {
   return value.trim().slice(0, max);
 }
 
-async function onRequestPost(ctx) {
+export async function onRequestPost(ctx) {
   const { request, env } = ctx;
 
   // CORS preflight (метод OPTIONS обрабатывается ниже) — Origin проверяем на POST
