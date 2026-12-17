@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-16",
+  "version": "2026-12-14",
   "site": "Санаторий ТАЙЦЗИ (fenix-sanyamed)",
   "url": "https://www.fenix-sanyamed.com/",
   "lang": "ru-RU",
@@ -35,6 +35,12 @@
     "phone_display": "+86 131 5895 4278",
     "email": "info@fenix-sanyamed.com",
     "hours": "09:00–20:00 ежедневно",
+    "response_time": {
+      "messengers": "15–30 минут в рабочие часы 09:00–20:00 (UTC+8), ежедневно",
+      "email": "в течение 24 часов"
+    },
+    "booking_channel": "WhatsApp или Telegram на +86 131 5895 4278 — русскоязычный координатор; форма записи на /kontakty/",
+    "prepayment_policy": "Предоплата не требуется: бронирование даты без оплаты, расчёт на месте после первичной консультации",
     "languages": [
       "ru",
       "zh-Hans",

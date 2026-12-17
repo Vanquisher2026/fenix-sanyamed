@@ -4,13 +4,11 @@ import {
   TEL_URL,
   PHONE_DISPLAY,
   CLINIC_EMAIL,
-  WHATSAPP_URL,
   TELEGRAM_URL,
   INSTAGRAM_URL,
 } from "@/data/contacts";
 import { whatsappLink } from "@/data/contacts";
-import { LOCATIONS } from "@/data/locations";
-import { VRACHI } from "@/data/vrachi";
+import { BUKHTY } from "@/data/bukhty";
 import ContactForm from "@/components/ContactForm";
 
 // Телефон и мессенджеры — реальные (обновлено 2026-10-16).
@@ -31,9 +29,68 @@ export const metadata: Metadata = {
   },
 };
 
+// ---------------------------------------------------------------------------
+// FAQPage schema — вопросы ТОЛЬКО этой страницы (не дублируют глобальные 8
+// вопросов из layout @graph). Каждый ответ виден на странице (требование
+// Google для расширенных сниппетов) — видимая версия в блоке FAQ ниже.
+// ⚠️ Все формулировки — нейтральные факты, без обещаний результата (ст. 16 ФЗ «О рекламе»).
+const CONTACT_FAQ: { q: string; a: string }[] = [
+  {
+    q: "Сколько времени отвечает координатор?",
+    a: "В мессенджерах WhatsApp и Telegram координатор отвечает за 15–30 минут в рабочие часы 09:00–20:00 по времени Хайнаня (UTC+8), ежедневно. На письма по электронной почте отвечаем в течение 24 часов.",
+  },
+  {
+    q: "Нужна ли предоплата при записи на лечение?",
+    a: "Предоплата не требуется: дата бронирования закрепляется без оплаты, расчёт — на месте после первичной консультации. Первичная консультация врача с пульсовой диагностикой бесплатна.",
+  },
+  {
+    q: "Какие документы подготовить к первой консультации?",
+    a: "Возьмите с собой результаты уже сделанных обследований (МРТ, рентген, выписки) и список принимаемых препаратов. Врач изучит их на первичной консультации и составит индивидуальную программу.",
+  },
+  {
+    q: "Как добраться из аэропорта Санья Феникс?",
+    a: "Аэропорт SYX находится в 30 километрах от бухты Дадунхай (40–60 минут на такси или трансфере). До Ялунвани и Хайтанваня — 30–60 минут. При бронировании трансфер из аэропорта включён.",
+  },
+  {
+    q: "Входит ли проживание в стоимость программы?",
+    a: "Стоимость программ указана без проживания и перелёта. Координатор подскажет варианты отелей рядом с филиалом в выбранной бухте — от Дадунхая (городская инфраструктура) до Ялунвани (тихий курортный район).",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: CONTACT_FAQ.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+// ContactPage schema — типовой сигнал «это контактная страница» для AI-ассистентов.
+const contactPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  url: "https://www.fenix-sanyamed.com/kontakty/",
+  name: "Контакты санатория ТАЙЦЗИ в Санье",
+  about: { "@id": "https://www.fenix-sanyamed.com/#organization" },
+  inLanguage: "ru",
+  description:
+    "Запись на лечение: WhatsApp и Telegram +86 131 5895 4278, координатор отвечает за 15–30 минут. Четыре филиала в бухтах Саньи, трансфер из аэропорта включён.",
+};
+// ---------------------------------------------------------------------------
+
 export default function KontaktyPage() {
   return (
     <main id="main" className="px-6 py-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactPageSchema) }}
+      />
       {/* === HEADER: 关键词 H1 + 副标 === */}
       <section className="mx-auto max-w-4xl text-center">
         <p className="hero-eyebrow mb-6">
@@ -44,10 +101,14 @@ export default function KontaktyPage() {
         <h1 className="mb-6">
           Контакты санатория ТАЙЦЗИ в Санья
         </h1>
+        {/* 12-14 品牌口径（用户已审）：去掉「без посредников」「государственная лицензия」
+            两个无法举证的断言，换成三个能兑现的事实——真人回复 / 首诊免费 / 无预付。
+            「协调服务陪同太极患者」踩的是 /sanatorium-tajczi/ 第 48 行已有口径。 */}
         <p className="font-serif text-lg italic text-zinc-600">
-          Запись на лечение в Китае без посредников: отвечает
-          русскоязычный координатор санатория, а не колл-центр.
-          Работаем с 2007 года, государственная лицензия.
+          Запись на лечение в Санье ведёт русскоязычная координационная
+          служба fenix-sanyamed — она сопровождает пациентов санатория
+          ТАЙЦЗИ. Пишете в мессенджер — отвечает человек, а не робот.
+          Первичная консультация бесплатна, предоплата не нужна.
         </p>
         {/* Внутренняя ссылка с точным брендовым анкором «санаторий тайцзи»
             (страница-цель — /sanatorium-tajczi/, ключевое слово в позиции 15).
@@ -70,7 +131,7 @@ export default function KontaktyPage() {
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           {/* WhatsApp — зелёная, с дышащим ореолом (мотив FAB) */}
           <a
-            href={whatsappLink("Здравствуйте! Хочу записаться на лечение в санаторий ТАЙЦЗИ в Санья. Подскажите программу и даты.")}
+            href={whatsappLink("Здравствуйте! Пишу с сайта fenix-sanyamed.com. Хочу проконсультироваться о лечении в Санье — интересует санаторий ТАЙЦЗИ. Подскажите, что подходит и какие даты.")}
             target="_blank"
             rel="noopener noreferrer"
             className="wa-pulse h-auto w-full"
@@ -143,13 +204,17 @@ export default function KontaktyPage() {
             <p className="hero-eyebrow mb-3 text-[var(--secondary-dark)]">
               Адрес
             </p>
-            <h3 className="mb-4">Санаторий ТАЙЦЗИ</h3>
+            <h3 className="mb-4">Санаторий ТАЙЦЗИ в Санье</h3>
             <span className="gold-line mb-4 block" />
             <p className="mb-1 font-serif text-zinc-700">
               бухты Дадунхай, Ялунвань, Саньябэй и Хайтанвань
             </p>
             <p className="font-serif text-zinc-700">
               город Санья, остров Хайнань, Китай
+            </p>
+            <p className="mt-2 font-serif text-sm text-zinc-600">
+              Приём ведётся в четырёх бухтах; конкретный адрес и врача
+              координатор подтверждает после заявки.
             </p>
             <p className="mt-2 font-ui text-xs uppercase tracking-luxury text-zinc-500">
               572000 · Китай
@@ -207,8 +272,8 @@ export default function KontaktyPage() {
               09:00 — 20:00
             </p>
             <p className="font-serif text-sm italic text-zinc-600">
-              UTC+8 (по времени Хайнаня). Запись по телефону или через форму
-              ниже.
+              UTC+8 (по времени Хайнаня). Мессенджеры — ответ за 15–30 минут
+              в рабочие часы, запись по телефону или через форму ниже.
             </p>
           </div>
         </div>
@@ -226,7 +291,7 @@ export default function KontaktyPage() {
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
           {[
             { n: "1", t: "Напишите нам", d: "WhatsApp или Telegram — русскоязычный координатор на связи ежедневно." },
-            { n: "2", t: "Бесплатная консультация", d: "Врач с 40-летним опытом разберёт вашу ситуацию и предложит индивидуальную программу." },
+            { n: "2", t: "Бесплатная консультация", d: "Врач разберёт вашу ситуацию по результатам обследований и предложит индивидуальную программу. Консультация бесплатна." },
             { n: "3", t: "Прилетайте — встретим", d: "Бесплатный трансфер из аэропорта Санья Феникс и размещение у моря." },
           ].map((s) => (
             <div key={s.n} className="card-luxury text-left">
@@ -258,8 +323,9 @@ export default function KontaktyPage() {
               <p className="font-serif text-sm text-zinc-500">
                 город Санья, остров Хайнань
               </p>
-              <p className="mt-3 font-ui text-xs uppercase tracking-luxury text-zinc-400">
-                Интерактивная карта · скоро
+              <p className="mt-3 font-ui text-xs tracking-luxury text-zinc-500">
+                Точные адреса филиалов координатор присылает в мессенджере
+                после подтверждения записи
               </p>
             </div>
           </div>
@@ -314,7 +380,7 @@ export default function KontaktyPage() {
             <ol className="mb-3 list-decimal space-y-2 pl-5 font-serif text-zinc-700">
               <li>
                 Вы оставляете заявку в форме ниже или пишете в WhatsApp —
-                координатор отвечает в течение 24 часов.
+                координатор отвечает за 15–30 минут (09:00–20:00 по Хайнаню).
               </li>
               <li>
                 Обсуждаем задачу: с какой жалобой обращаетесь, какие
@@ -339,34 +405,43 @@ export default function KontaktyPage() {
       </section>
 
       {/* === ФИЛИАЛЫ === */}
+      {/* 12-14: карточки-ссылки на /filialy/[bukhta]/ (были «мёртвыми» карточками
+          без ссылок — внутренний вес не передавался). Slug = bukhty.ts
+          (dadunkhaj/yalunbej/sanyabej/khaitanvan), НЕ locations.ts — они не
+          совпадают, склейка по locations даёт 404. */}
       <section className="mx-auto mt-20 max-w-5xl">
         <div className="mb-8 text-center">
           <p className="hero-eyebrow mb-3">Адреса</p>
           <h2>Наши филиалы и врачи</h2>
         </div>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {LOCATIONS.map((l) => (
-            <div
-              key={l.slug}
-              className="rounded-2xl border border-[var(--border)] p-5"
+          {BUKHTY.map((b) => (
+            <Link
+              key={b.slug}
+              href={`/filialy/${b.slug}/`}
+              className="group rounded-2xl border border-[var(--border)] p-5 transition hover:border-[var(--primary)]"
             >
-              <h3 className="mb-2 font-display text-lg">{l.name}</h3>
+              <h3 className="mb-2 font-display text-lg">
+                <span className="inline-flex items-center gap-2">
+                  {b.name}
+                  <span
+                    aria-hidden="true"
+                    className="text-[var(--primary)] opacity-0 transition group-hover:opacity-100"
+                  >
+                    →
+                  </span>
+                </span>
+              </h3>
               <p className="mb-1 font-serif text-sm text-zinc-700">
-                {l.address}
+                {b.distance}
               </p>
-              <p className="mb-3 font-serif text-sm text-zinc-600">
-                {l.hotel}
+              <p className="font-serif text-sm text-zinc-600">
+                {b.features[0]}
               </p>
-              {l.doctors.length > 0 && (
-                <p className="font-serif text-sm text-zinc-600">
-                  Принимают:{" "}
-                  {l.doctors
-                    .map((d) => VRACHI.find((v) => v.slug === d)?.nameRu)
-                    .filter(Boolean)
-                    .join(", ")}
-                </p>
-              )}
-            </div>
+              <p className="mt-3 font-ui text-xs uppercase tracking-luxury text-[var(--primary)]">
+                Подробнее о филиале →
+              </p>
+            </Link>
           ))}
         </div>
       </section>
@@ -377,12 +452,45 @@ export default function KontaktyPage() {
           <p className="hero-eyebrow mb-3">Запись на приём</p>
           <h2>Оставьте заявку</h2>
           <span className="gold-line mx-auto my-4 block" />
+          {/* 12-14: три проверенных якоря доверия над формой — все формулировки
+              уже существующие факты (не новые обещания). */}
+          <div className="mx-auto mb-4 flex max-w-xl flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-zinc-600">
+            <span>⏱ Ответ за 15–30 минут</span>
+            <span aria-hidden="true">·</span>
+            <span>🗣 Переводчик на каждом приёме</span>
+            <span aria-hidden="true">·</span>
+            <span>✓ Без предоплаты — расчёт на месте</span>
+          </div>
           <p className="font-serif text-lg italic text-zinc-600">
-            Координатор свяжется с вами в течение 24 часов
+            Координатор ответит в мессенджере за 15–30 минут (09:00–20:00
+            по Хайнаню)
           </p>
         </div>
 
         <ContactForm />
+      </section>
+
+      {/* === FAQ (видимая версия = источник для FAQPage schema выше) === */}
+      <section className="mx-auto mt-20 max-w-3xl">
+        <div className="mb-8 text-center">
+          <p className="hero-eyebrow mb-3">Частые вопросы</p>
+          <h2>Как проходит запись — короткие ответы</h2>
+        </div>
+        <div className="space-y-6">
+          {CONTACT_FAQ.map((f) => (
+            <details
+              key={f.q}
+              className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5"
+            >
+              <summary className="cursor-pointer font-display text-base text-zinc-800">
+                {f.q}
+              </summary>
+              <p className="mt-3 font-serif text-sm leading-relaxed text-zinc-600">
+                {f.a}
+              </p>
+            </details>
+          ))}
+        </div>
       </section>
     </main>
   );
