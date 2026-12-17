@@ -182,5 +182,3 @@ export async function onRequestOptions() {
     },
   });
 }
-
-export { onRequestPost as onRequestPost, onRequestOptions };
